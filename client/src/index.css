@@ -48,3 +48,23 @@ h1, h2, h3 {
 ::-webkit-scrollbar-track { background: #0a0a0a; }
 ::-webkit-scrollbar-thumb { background: #262626; border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: #404040; }
+
+/* Anchored sections sit below the fixed pill nav. */
+section[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Scrolling strip (AW Media's client-name marquee; here the real stack,
+   no invented clients). Two identical halves loop seamlessly. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

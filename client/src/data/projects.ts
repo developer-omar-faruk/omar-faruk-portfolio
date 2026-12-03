@@ -9,7 +9,10 @@ export type ProjectCategory =
 
 export interface Project {
   name: string;
+  slug: string;
   repo: string;
+  /** Demo visual for the card (self-made, labelled "Demo visual"). */
+  image: string;
   category: Exclude<ProjectCategory, "All">;
   year: string;
   stack: string[];
@@ -22,6 +25,8 @@ const gh = (repo: string) => `https://github.com/developer-omar-faruk/${repo}`;
 export const PROJECTS: Project[] = [
   {
     name: "ELYSIAN-RAIMENT",
+    slug: "elysian-raiment",
+    image: "/assets/demo/work-elysian-raiment.jpg",
     repo: "ELYSIAN-RAIMENT",
     category: "Full-stack",
     year: "2026",
@@ -31,6 +36,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "NEXUS-GameShop",
+    slug: "nexus-gameshop",
+    image: "/assets/demo/work-nexus-gameshop.jpg",
     repo: "NEXUS-GameShop",
     category: "Gaming",
     year: "2026",
@@ -40,6 +47,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "MediCare-Hospital",
+    slug: "medicare-hospital",
+    image: "/assets/demo/work-medicare-hospital.jpg",
     repo: "MediCare-Hospital",
     category: "Healthcare",
     year: "2026",
@@ -49,6 +58,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "LAK-Gallery",
+    slug: "lak-gallery",
+    image: "/assets/demo/work-lak-gallery.jpg",
     repo: "LAK-Gallery",
     category: "E-commerce",
     year: "2026",
@@ -58,6 +69,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "TabTech",
+    slug: "tabtech",
+    image: "/assets/demo/work-tabtech.jpg",
     repo: "TabTech",
     category: "Agency",
     year: "2026",
@@ -67,6 +80,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "DigiService.io",
+    slug: "digiservice-io",
+    image: "/assets/demo/work-digiservice-io.jpg",
     repo: "DigiService.io",
     category: "Agency",
     year: "2026",
@@ -76,6 +91,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Real State Website",
+    slug: "real-state-website",
+    image: "/assets/demo/work-real-state-website.jpg",
     repo: "Real-State-Web",
     category: "Real Estate",
     year: "2026",

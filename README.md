@@ -4,6 +4,8 @@ Portfolio website for **MD. Omar Faruk**, MERN stack developer from Chandpur, Ba
 Design inspired by [AW Media](https://awmedia.marketing/) — dark, big type, floating pill nav —
 but only the sections a portfolio needs, and all content is Omar's own.
 
+Repo: https://github.com/developer-omar-faruk/omar-faruk-portfolio
+
 ## What's on the site
 
 - Hero — who Omar is, what he builds, 2 years experience
@@ -20,69 +22,95 @@ but only the sections a portfolio needs, and all content is Omar's own.
 No testimonials, clients, salaries or LeetCode solved counts are claimed anywhere —
 none were invented for this site.
 
-## Tech
+## Project structure
 
-- Vite + React 19 + TypeScript
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- No backend, no database — a static single-page site
-- SEO: meta tags, Open Graph, JSON-LD Person schema, `robots.txt`, `sitemap.xml`
-- GEO / AI search: `public/llms.txt`
+```text
+client/                  — Vite + React 19 + TypeScript + Tailwind CSS v4
+  index.html
+  package.json
+  vite.config.ts         — base './', so the build works on GitHub Pages
+  src/
+    App.tsx              — page assembly
+    main.tsx             — entry point
+    index.css            — Tailwind + theme (near-black, pink accent)
+    data/projects.ts     — the 7 real projects, categories, GitHub links
+    components/
+      Nav.tsx            — floating pill nav, mobile menu
+      Work.tsx           — search + filter + project cards
+      Sections.tsx       — Hero, Services, Skills, Logos, Process, About
+      Contact.tsx        — Contact + Footer
+      Chatbot.tsx        — rule-based chatbot widget
+  public/
+    favicon.svg  robots.txt  sitemap.xml  llms.txt
+
+server/                  — Express + TypeScript API, no database
+  package.json
+  src/
+    index.ts             — /api/health, /api/projects, /api/contact, /api/chat
+    chat.ts              — rule-based answers, same as the frontend chatbot
+    data/projects.ts     — the same 7 real projects as the client
+  README.md
+```
 
 ## Run it locally
 
+Two terminals, one for each folder.
+
+Client — http://localhost:5173
+
 ```bash
+cd client
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173
+Server — http://localhost:5000
+
+```bash
+cd server
+npm install
+npm run dev
+```
 
 ## Build it
 
 ```bash
-npm run build
-npm run preview
+# client
+cd client && npm run build && npm run preview
+
+# server
+cd server && npm run build && npm start
 ```
 
-`npm run build` runs `tsc -b` (type check) then `vite build`. Output goes to `dist/`.
+`client` build runs `tsc -b` (type check) then `vite build`. Output goes to `client/dist/`.
+`server` build runs `tsc`, output goes to `server/dist/`.
 
-## Deploy to GitHub Pages (after the repo exists)
+## Server API
 
-The repo `developer-omar-faruk/omar-faruk-portfolio` does not exist yet — it could not
-be created from this workspace (GitHub API returned 403 for `create_repository`).
-Create it on github.com first, then push this code:
+- `GET /api/health` — `{ ok: true, ... }`
+- `GET /api/projects` — the 7 real projects
+- `POST /api/contact` — `{ name, email, message }`, Zod-validated, 400 on bad input.
+  Validated and logged only — no email is sent.
+- `POST /api/chat` — `{ message }`, rule-based answer. Not AI.
 
-```bash
-git init
-git add .
-git commit -m "Portfolio: AW Media-style site, work filter, chatbot"
-git branch -M main
-git remote add origin https://github.com/developer-omar-faruk/omar-faruk-portfolio.git
-git push -u origin main
-```
+## Tech
 
-Then in the repo on GitHub: **Settings → Pages → Build and deployment → Source:
-GitHub Actions**, and add a Vite static-site workflow, or deploy the `dist/` folder
-with any static host. `vite.config.ts` uses `base: './'` so the built site works
-under `/omar-faruk-portfolio/` or on a custom domain.
+- Client: Vite + React 19 + TypeScript, Tailwind CSS v4 (`@tailwindcss/vite`)
+- Server: Express 5 + TypeScript, Zod, CORS (localhost:5173 only)
+- SEO: meta tags, Open Graph, JSON-LD Person schema, `robots.txt`, `sitemap.xml`
+- GEO / AI search: `client/public/llms.txt`
 
-## Project structure
+## Deploy
 
-```
-src/
-  App.tsx                 — page assembly
-  main.tsx                — entry point
-  index.css               — Tailwind + theme (near-black, pink accent)
-  data/projects.ts        — the 7 real projects, categories, GitHub links
-  components/
-    Nav.tsx               — floating pill nav, mobile menu
-    Work.tsx              — search + filter + project cards
-    Sections.tsx          — Hero, Services, Skills, Logos, Process, About
-    Contact.tsx           — Contact + Footer
-    Chatbot.tsx           — rule-based chatbot widget
-public/
-  favicon.svg  robots.txt  sitemap.xml  llms.txt
-```
+Client is a static single-page site. Deploy `client/dist/` to GitHub Pages or any
+static host — `vite.config.ts` uses `base: './'` so it works under
+`/omar-faruk-portfolio/` or on a custom domain. In the repo on GitHub:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**, and add a
+Vite static-site workflow with `client/` as the working directory.
+
+The server is optional for the live site (the frontend chatbot and project list
+work without it) — deploy it separately to Render / Railway / a VPS if you want
+the contact and chat APIs live.
 
 ## Contact
 

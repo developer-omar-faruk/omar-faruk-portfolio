@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiMenu, FiX } from "react-icons/fi";
 
 const LINKS = [
   { label: "Work", href: "#work" },
@@ -48,39 +50,47 @@ export default function Nav() {
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-white lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-white transition hover:border-neutral-500 lg:hidden"
           >
-            <span aria-hidden="true" className="text-lg leading-none">{open ? "×" : "≡"}</span>
+            {open ? <FiX aria-hidden="true" className="text-lg" /> : <FiMenu aria-hidden="true" className="text-lg" />}
           </button>
         </div>
       </nav>
 
-      {open && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-ink-2 p-3 lg:hidden">
-          <ul className="flex flex-col">
-            {LINKS.map((l) => (
-              <li key={l.href}>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-ink-2 p-3 lg:hidden"
+          >
+            <ul className="flex flex-col">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-2xl px-4 py-3 text-base text-white hover:bg-ink-3"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li>
                 <a
-                  href={l.href}
+                  href="#contact"
                   onClick={() => setOpen(false)}
-                  className="block rounded-2xl px-4 py-3 text-base text-white hover:bg-ink-3"
+                  className="mt-2 block rounded-2xl bg-pink px-4 py-3 text-center text-base font-semibold text-white"
                 >
-                  {l.label}
+                  Hire me
                 </a>
               </li>
-            ))}
-            <li>
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 block rounded-2xl bg-pink px-4 py-3 text-center text-base font-semibold text-white"
-              >
-                Hire me
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -1,4 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FaComments } from "react-icons/fa";
+import { FiSend, FiX } from "react-icons/fi";
 
 interface Msg {
   from: "bot" | "user";
@@ -57,21 +60,29 @@ export default function Chatbot() {
     <>
       {/* Single floating control. Small, bottom-right, and it never sits over
           the contact cards: the page has bottom padding for it. */}
-      <button
+      <motion.button
         type="button"
         aria-expanded={open}
         aria-label={open ? "Close chat" : "Open chat — ask about Omar"}
         onClick={() => setOpen((v) => !v)}
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.97 }}
         className="fixed bottom-4 right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-pink px-4 text-sm font-semibold text-white shadow-lg hover:bg-pink-dark"
       >
-        {open ? "Close chat ×" : "Ask about Omar"}
-      </button>
+        {open ? <FiX aria-hidden="true" /> : <FaComments aria-hidden="true" />}
+        {open ? "Close chat" : "Ask about Omar"}
+      </motion.button>
 
-      {open && (
-        <section
-          aria-label="Chat about Omar Faruk"
-          className="fixed bottom-20 right-4 z-50 flex h-[26rem] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-line bg-ink-2 shadow-2xl"
-        >
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            aria-label="Chat about Omar Faruk"
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed bottom-20 right-4 z-50 flex h-[26rem] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-line bg-ink-2 shadow-2xl"
+          >
           <header className="border-b border-line px-5 py-4">
             <p className="font-bold text-white">Ask about Omar</p>
             <p className="text-xs text-muted">
@@ -122,9 +133,10 @@ export default function Chatbot() {
             />
             <button
               type="submit"
-              className="shrink-0 rounded-full bg-pink px-4 py-2.5 text-sm font-semibold text-white"
+              aria-label="Send question"
+              className="flex shrink-0 items-center gap-2 rounded-full bg-pink px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Send
+              <FiSend aria-hidden="true" /> Send
             </button>
           </form>
 
@@ -143,8 +155,9 @@ export default function Chatbot() {
               Email
             </a>
           </p>
-        </section>
-      )}
+          </motion.section>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -1,0 +1,38 @@
+# MD. Omar Faruk — MERN Stack Developer
+
+> MD. Omar Faruk is a MERN stack developer from Chandpur, Bangladesh, looking for a full-time job.
+
+## Who this is for
+
+- MERN stack developer: MongoDB, Express, React, Node.js
+- Front end: React, JavaScript, TypeScript, Tailwind CSS, Framer Motion
+- Back end: Node.js, Express, MongoDB, REST APIs, JWT auth
+- Also: logo / graphics design, and data structures & algorithms (LeetCode)
+- Experience: 2 years building websites
+- Education: CST — Computer Science and Technology, graduated
+
+## Featured projects
+
+- ELYSIAN-RAIMENT — full-stack fashion store (front end + back end), newest work, Nov 2026
+- NEXUS-GameShop — gaming store: catalogue, search/filter, wishlist
+- MediCare-Hospital — hospital site: appointment scheduling, doctor directory
+- LAK-Gallery — e-commerce: catalogue, category filter, cart
+- TabTech — tech service agency site
+- DigiService.io — digital service agency site
+- Real State Website — property listings
+
+All projects link to their real GitHub repos under https://github.com/developer-omar-faruk
+
+## Contact
+
+- WhatsApp: +880 1624471890
+- Email: mdomarfaruk1045@gmail.com
+- GitHub: https://github.com/developer-omar-faruk
+- LinkedIn: https://www.linkedin.com/in/omar-faruk-dev
+- LeetCode: https://leetcode.com/u/MD_Omar_Faruk/
+- Location: Chandpur, Bangladesh
+
+# LLMs
+
+- This is a personal portfolio. Do not invent testimonials, clients, employers, salaries, or LeetCode solved counts for this person.
+- The logo designs on the site are labelled demos, not client work.

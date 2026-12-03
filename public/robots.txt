@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://developer-omar-faruk.github.io/omar-faruk-portfolio/sitemap.xml
